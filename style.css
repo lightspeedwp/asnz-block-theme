@@ -5,6 +5,8 @@
  * Description: Modern WordPress block theme for African Safaris New Zealand.
  * Forked from the Ollie (OllieWP) theme by Lightspeed WP.
  * Version: 0.1.12
+ * Requires at least: 6.6
+ * Requires PHP: 8.0
  * Text Domain: asnz-block-theme
  */
 
@@ -102,13 +104,13 @@ a.more-link {
     display: none;
 }
 
-/* Hide post meta div if no tags assigned */
-.single .wp-block-group:has(> .post-meta:empty) {
+/* Hide empty group blocks above comment form */
+.wp-block-group:empty:has(+ .comment-respond) {
     display: none;
 }
 
-/* Hide empty group blocks above comment form */
-.wp-block-group:empty:has(+ .comment-respond) {
+/* Hide post meta div if no tags assigned */
+.single .wp-block-group:has(> .post-meta:empty) {
     display: none;
 }
 
@@ -422,7 +424,91 @@ header:has(> .is-position-sticky) {
     background-image: url(./assets/icons/slider-button-hover.svg) !important;
 }
 
-/* Slider Bars */
+/* Thumbnail strip — built by assets/js/gallery-lightbox.js. */
+
+/* `width: fit-content` rather than 100%: slick-lightbox closes on any click that
+   is not on its own content, and a full-width strip would swallow those clicks
+   across the whole bottom band of the viewport, not just over the thumbnails. */
+.to-lightbox-thumbs {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    z-index: 2;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.to-lightbox-thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.to-lightbox-thumbs ul {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.to-lightbox-thumbs button {
+    display: block;
+    width: 72px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .to-lightbox-thumbs button {
+        transition: none;
+    }
+}
+
+.to-lightbox-thumbs button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.to-lightbox-thumbs button:hover,
+.to-lightbox-thumbs button:focus-visible,
+.to-lightbox-thumbs .is-current button {
+    opacity: 1;
+}
+
+.to-lightbox-thumbs .is-current button {
+    outline: 2px solid var(--wp--preset--color--base, #fff);
+    outline-offset: -2px;
+}
+
+.to-lightbox-thumbs button:focus-visible {
+    outline: 2px solid var(--wp--preset--color--primary, #f7941c);
+    outline-offset: 2px;
+}
+
+/* Below Envira's smallest lightbox breakpoint the strip costs more than it
+   gives, so drop it and hand the space back to the image. */
+@media (max-width: 600px) {
+
+    .to-lightbox-thumbs {
+        display: none;
+    }
+
+    .slick-lightbox .slick-initialized .slick-lightbox-slick-item {
+        padding: var(--wp--preset--spacing--30, 1.5rem) 3.25rem;
+    }
+}
+
 
 /* Center the whole dots group relative to the slider */
 .lsx-to-slider .slick-dots {
@@ -445,15 +531,6 @@ header:has(> .is-position-sticky) {
     .lsx-to-slider .slick-dots {
         display: none !important;
     }
-}
-
-/* Remove default li styles */
-.lsx-to-slider .slick-dots li {
-    margin: 0 !important;
-    padding: 0 !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 /* Remove default bar styles */
@@ -664,6 +741,23 @@ header:has(> .is-position-sticky) {
 }
 
 /* === Main Navigation: Base === */
+.lsx-included-list li,
+.lsx-not_included-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Remove default li styles */
+.lsx-to-slider .slick-dots li {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .wp-block-navigation.is-style-nav-hover li {
     align-items: center;
     padding: 0 12px;
@@ -1324,14 +1418,6 @@ body .facetwp-flyout {
     padding-left: 0;
 }
 
-.lsx-included-list li,
-.lsx-not_included-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-}
-
 .lsx-included-list li svg,
 .lsx-not_included-list li svg {
     flex-shrink: 0;
@@ -1595,7 +1681,7 @@ body .facetwp-flyout {
  * `is-cropped`; repeating it here keeps the layout intact if that toggle is
  * ever switched off, and if the images are unlinked (no wrapping <a>).
  */
-.wp-block-gallery.has-nested-images.is-style-to-gallery figure.wp-block-image > a,
+.wp-block-gallery.has-nested-images.is-style-to-gallery figure.wp-block-image:not(#individual-image) > a,
 .wp-block-gallery.has-nested-images.is-style-to-gallery figure.wp-block-image > div:not(.components-drop-zone) {
     display: flex;
     flex: 1 0 0%;
@@ -1897,90 +1983,5 @@ body .facetwp-flyout {
 
     .slick-lightbox .slick-lightbox-close {
         transition: none;
-    }
-}
-
-/* Thumbnail strip — built by assets/js/gallery-lightbox.js. */
-
-/* `width: fit-content` rather than 100%: slick-lightbox closes on any click that
-   is not on its own content, and a full-width strip would swallow those clicks
-   across the whole bottom band of the viewport, not just over the thumbnails. */
-.to-lightbox-thumbs {
-    position: absolute;
-    bottom: 10px;
-    left: 0;
-    z-index: 2;
-    width: fit-content;
-    max-width: 100%;
-    padding: 0 8px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-}
-
-.to-lightbox-thumbs::-webkit-scrollbar {
-    display: none;
-}
-
-.to-lightbox-thumbs ul {
-    display: flex;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.to-lightbox-thumbs button {
-    display: block;
-    width: 72px;
-    height: 50px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    opacity: 0.55;
-    transition: opacity 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .to-lightbox-thumbs button {
-        transition: none;
-    }
-}
-
-.to-lightbox-thumbs button img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.to-lightbox-thumbs button:hover,
-.to-lightbox-thumbs button:focus-visible,
-.to-lightbox-thumbs .is-current button {
-    opacity: 1;
-}
-
-.to-lightbox-thumbs .is-current button {
-    outline: 2px solid var(--wp--preset--color--base, #fff);
-    outline-offset: -2px;
-}
-
-.to-lightbox-thumbs button:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary, #f7941c);
-    outline-offset: 2px;
-}
-
-/* Below Envira's smallest lightbox breakpoint the strip costs more than it
-   gives, so drop it and hand the space back to the image. */
-@media (max-width: 600px) {
-
-    .to-lightbox-thumbs {
-        display: none;
-    }
-
-    .slick-lightbox .slick-initialized .slick-lightbox-slick-item {
-        padding: var(--wp--preset--spacing--30, 1.5rem) 3.25rem;
     }
 }

@@ -21,8 +21,16 @@ All notable changes to this project will be documented in this file.
   Gravity Forms, WP Social Reader).
 - Firefox-only `@-moz-document url-prefix()` hacks rewritten as
   `@supports (-moz-appearance: none)`.
+- `style.css` reordered so stylelint's `no-descending-specificity` heuristic
+  holds across component sections; `wp-scripts lint-style` now passes.
+- Composer dev dependencies updated to their latest compatible releases,
+  clearing all five `composer audit` advisories (phpcsutils,
+  php_codesniffer, wpcs, symfony/filesystem, symfony/process).
+- Theme header now declares `Requires at least: 6.6` (theme.json schema v3)
+  and `Requires PHP: 8.0` (matches `composer.json`).
 - `test` script now calls the real wp-scripts command (`test-unit-js`); the
-  repository has no JS tests yet, so it still reports "no tests found".
+  repository has no JS tests yet and no Vitest/Jest runner is installed, so
+  it still cannot run a suite.
 
 ## 2026-08-06
 
