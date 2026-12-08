@@ -6,6 +6,24 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 2026-12-08
+
+### Changed
+
+- Dev toolchain upgraded: `@wordpress/scripts` 19.2.4 → 37.3.0 and
+  `@wordpress/env` 10.32.0 → 12.3.0, clearing most npm audit findings in the
+  dev dependency tree and restoring a working `lint:js` (the old toolchain
+  crashed on `prettier.resolveConfig.sync`).
+- JavaScript reformatted with the current Prettier rules (mechanical, no
+  behaviour change); `wp-scripts lint-js` now passes.
+- `.stylelintrc.json` drops rules removed in stylelint 17 and allowlists the
+  third-party class prefixes already used in `style.css` (FacetWP, LSX,
+  Gravity Forms, WP Social Reader).
+- Firefox-only `@-moz-document url-prefix()` hacks rewritten as
+  `@supports (-moz-appearance: none)`.
+- `test` script now calls the real wp-scripts command (`test-unit-js`); the
+  repository has no JS tests yet, so it still reports "no tests found".
+
 ## 2026-08-06
 
 ### Fixed
