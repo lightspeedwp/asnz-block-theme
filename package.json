@@ -5,7 +5,7 @@
 	"scripts": {
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
-		"test": "wp-scripts test-js",
+		"test": "wp-scripts test-unit-js",
 		"lint:js": "wp-scripts lint-js",
 		"lint:css": "wp-scripts lint-style",
 		"env:start": "wp-env start",
@@ -28,8 +28,9 @@
 		"parse5-html-rewriting-stream": "^7.0.0"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^10.32.0",
-		"@wordpress/scripts": "^19.2.4",
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/scripts": "^37.3.0",
+		"globals": "^16.5.0",
 		"husky": "^9.0.0",
 		"lint-staged": "^15.0.0"
 	},

@@ -11,5 +11,8 @@
         "block",
         "envira",
         "gallery"
-    ]
+    ],
+    "devDependencies": {
+        "@wordpress/scripts": "^27.0.0"
+    }
 }

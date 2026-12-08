@@ -42,16 +42,18 @@
  *    that exceeds `clientWidth`, regardless of which of the plugin's code paths
  *    (resize, its own `load` handler, or our reflow above) set it.
  *
- * @package asnz-block-theme
+ * @package
  */
 
-(function () {
+( function () {
 	'use strict';
 
-	var panels = document.querySelectorAll(
+	const panels = document.querySelectorAll(
 		'.wp-block-ollie-mega-menu__menu-container.menu-width-full'
 	);
-	var toggles = document.querySelectorAll( '.wp-block-ollie-mega-menu__toggle' );
+	const toggles = document.querySelectorAll(
+		'.wp-block-ollie-mega-menu__toggle'
+	);
 
 	/**
 	 * Whether a panel's own mega menu is currently open.
@@ -67,8 +69,8 @@
 	 * @return {boolean} True when this panel's menu is open.
 	 */
 	function isPanelOpen( panel ) {
-		var item = panel.closest( '.wp-block-ollie-mega-menu' );
-		var toggle = item
+		const item = panel.closest( '.wp-block-ollie-mega-menu' );
+		const toggle = item
 			? item.querySelector( '.wp-block-ollie-mega-menu__toggle' )
 			: null;
 
@@ -83,8 +85,8 @@
 	 * @param {Element} panel The `.menu-width-full` panel element.
 	 */
 	function clampPanelWidth( panel ) {
-		var visible = document.documentElement.clientWidth;
-		var current = parseFloat( panel.style.width );
+		const visible = document.documentElement.clientWidth;
+		const current = parseFloat( panel.style.width );
 
 		if ( current && current > visible ) {
 			panel.style.width = visible + 'px';
@@ -92,9 +94,9 @@
 		}
 	}
 
-	for ( var p = 0; p < panels.length; p++ ) {
+	for ( let p = 0; p < panels.length; p++ ) {
 		clampPanelWidth( panels[ p ] );
-		// eslint-disable-next-line no-loop-func -- each observer must close over its own panel.
+
 		( function ( panel ) {
 			new window.MutationObserver( function () {
 				clampPanelWidth( panel );
@@ -107,7 +109,11 @@
 
 	// Nothing to bring forward if there are no full-width panels, or if the plugin
 	// already measured inline because the document was complete.
-	if ( ! panels.length || ! toggles.length || 'complete' === document.readyState ) {
+	if (
+		! panels.length ||
+		! toggles.length ||
+		'complete' === document.readyState
+	) {
 		return;
 	}
 
@@ -115,7 +121,7 @@
 		window.dispatchEvent( new Event( 'resize' ) );
 	}
 
-	var pendingHydrations = toggles.length;
+	let pendingHydrations = toggles.length;
 
 	function markHydrated() {
 		pendingHydrations--;
@@ -124,7 +130,7 @@
 		}
 	}
 
-	for ( var i = 0; i < toggles.length; i++ ) {
+	for ( let i = 0; i < toggles.length; i++ ) {
 		if ( toggles[ i ].hasAttribute( 'aria-expanded' ) ) {
 			markHydrated();
 			continue;
@@ -142,7 +148,7 @@
 	window.addEventListener(
 		'load',
 		function () {
-			var i;
+			let i;
 
 			// Skip any panel that is currently open. On a slow real-world load
 			// (GTM, a YouTube embed, Chaty, Font Awesome from a third-party CDN —
@@ -174,7 +180,10 @@
 				for ( i = 0; i < panels.length; i++ ) {
 					// An empty offset, or the `0px` that measure-and-negate
 					// produces when it re-reads an already-corrected panel.
-					if ( ! panels[ i ].style.left || '0px' === panels[ i ].style.left ) {
+					if (
+						! panels[ i ].style.left ||
+						'0px' === panels[ i ].style.left
+					) {
 						reflow();
 						return;
 					}
@@ -190,4 +199,4 @@
 		// the backstop below is what covers us if that ever stops holding.
 		{ once: true, capture: true }
 	);
-})();
+} )();

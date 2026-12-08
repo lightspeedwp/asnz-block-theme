@@ -59,6 +59,7 @@
 
 /* Single row for large screens (1100px and above) */
 @media (min-width: 1100px) {
+
     .best-time-months-container {
         grid-template-columns: repeat(12, 1fr);
     }
@@ -70,6 +71,7 @@
 
 /* Responsive: Stack on smaller screens */
 @media (max-width: 768px) {
+
     .best-time-months-container {
         grid-template-columns: repeat(3, 1fr);
     }
